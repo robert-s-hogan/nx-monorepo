@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
 import type { Character, Ability, AbilityCategory, StatusEffect, CharacterStats, BossConfig } from '../types';
 import { useStore } from '../store/useStore';
 import { statModifier } from '../lib/dice';
@@ -151,7 +150,7 @@ export default function CharacterEditModal({ character, onClose }: Props) {
       Object.entries(newStatus.modifiers ?? {}).filter(([, v]) => v !== undefined && v !== 0)
     ) as StatusEffect['modifiers'];
     const status: StatusEffect = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       name: newStatus.name.trim(),
       type: newStatus.type,
       modifiers: Object.keys(cleanMods ?? {}).length > 0 ? cleanMods : undefined,

@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { v4 as uuidv4 } from 'uuid';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import type {
   Campaign,
@@ -273,7 +272,7 @@ export const useStore = create<AppStore>()(
   },
 
   addCharacter: async (charData) => {
-    const char: Character = { ...charData, id: uuidv4(), random_skills: [] };
+    const char: Character = { ...charData, id: crypto.randomUUID(), random_skills: [] };
     set((s) => ({ characters: [...s.characters, char] }));
     await createCharacter(char);
     return char;
@@ -326,7 +325,7 @@ export const useStore = create<AppStore>()(
 
   createSession: async (name, campaignId) => {
     const session: Session = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       name,
       active_character_ids: [],
       created_at: new Date().toISOString(),
@@ -385,7 +384,7 @@ export const useStore = create<AppStore>()(
 
   createCampaign: async (name, numberOfPlayers, sessionMode = 'freeform') => {
     const campaign: Campaign = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       name,
       progression_system: 'dnd5e',
       session_mode: sessionMode,
@@ -434,7 +433,7 @@ export const useStore = create<AppStore>()(
   addEncounter: async (encounterData) => {
     const encounter: Encounter = {
       ...encounterData,
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       created_at: new Date().toISOString(),
     };
     set((s) => ({ encounters: [...s.encounters, encounter] }));
@@ -481,7 +480,7 @@ export const useStore = create<AppStore>()(
 
   createMap: async (sessionId, name) => {
     const map: GameMap = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       session_id: sessionId,
       name,
       width: 1000,
@@ -595,7 +594,7 @@ export const useStore = create<AppStore>()(
   addToken: async (mapId, tokenData) => {
     const token: MapToken = {
       ...tokenData,
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       map_id: mapId,
       updated_at: new Date().toISOString(),
     };
@@ -751,7 +750,7 @@ export const useStore = create<AppStore>()(
   addStructure: async (mapId, structureData) => {
     const structure: MapStructure = {
       ...structureData,
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       map_id: mapId,
       created_at: new Date().toISOString(),
     };
@@ -780,7 +779,7 @@ export const useStore = create<AppStore>()(
   addStructureCheck: async (structureId, checkData, outcomes) => {
     const check = {
       ...checkData,
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       structure_id: structureId,
       created_at: new Date().toISOString(),
     };
