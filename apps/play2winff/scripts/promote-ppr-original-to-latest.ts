@@ -5,11 +5,7 @@
 // commitSnapshot()'s role='latest' path in lib/server/rankings.ts (delete
 // existing latest, insert new snapshot + rows) so behavior matches a normal
 // Import Rankings paste.
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import { createClient } from '@libsql/client';
-
-config({ path: resolve(__dirname, '../../../.env.local') });
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;

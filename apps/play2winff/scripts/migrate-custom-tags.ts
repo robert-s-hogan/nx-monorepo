@@ -6,11 +6,7 @@
 // wants a clean slate, not a preserved-but-unused table. This is
 // destructive; it prints the row count being discarded so it's visible in
 // the output.
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import { createClient } from '@libsql/client';
-
-config({ path: resolve(__dirname, '../../../.env.local') });
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;

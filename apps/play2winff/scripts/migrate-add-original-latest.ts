@@ -7,11 +7,7 @@
 // UNIQUE(list_type, role) constraint. This script refuses to run if either
 // table already has rows — it's only safe as a schema-only rebuild; it does
 // not attempt to preserve/migrate existing snapshot data.
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import { createClient } from '@libsql/client';
-
-config({ path: resolve(__dirname, '../../../.env.local') });
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;

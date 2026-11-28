@@ -2,11 +2,7 @@
 // which it does — this app reuses the existing turso-recipe-app database):
 //   pnpm migrate:recipes
 // Requires RECIPES_TURSO_DATABASE_URL / RECIPES_TURSO_AUTH_TOKEN in the environment (e.g. via .env.local).
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import { createClient } from '@libsql/client';
-
-config({ path: resolve(__dirname, '../../../.env.local') });
 
 const url = process.env.RECIPES_TURSO_DATABASE_URL;
 const authToken = process.env.RECIPES_TURSO_AUTH_TOKEN;
