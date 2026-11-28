@@ -4,7 +4,7 @@ import GoogleFontLoader from './google-font-loader';
 
 describe('GoogleFontLoader', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(<GoogleFontLoader />);
+    const { baseElement } = render(<GoogleFontLoader fonts={[]} />);
     expect(baseElement).toBeTruthy();
   });
 });
