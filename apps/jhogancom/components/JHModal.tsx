@@ -1,8 +1,8 @@
-import { Fragment } from 'react';
-import { Dialog, Transition } from '@headlessui/react';
+import { useEffect, useId, useRef } from 'react';
 import { FiX } from 'react-icons/fi';
 
 import { Flex, IconButton } from '@with-nx/react-ui';
+import { useHandleBackdropClick } from '@with-nx/react-hooks';
 
 interface JHModalProps {
   isOpen: boolean;
@@ -19,62 +19,53 @@ const JHModal: React.FC<JHModalProps> = ({
   children,
   fullScreen,
 }) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const screenSize = fullScreen ? 'max-w-7xl' : 'max-w-xl';
-  return (
-    <>
-      <Transition appear show={isOpen} as={Fragment}>
-        <Dialog as="div" className="relative z-10" onClose={onClose}>
-          <Transition.Child
-            as={Fragment}
-            enter="ease-out duration-300"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-200"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <div className="fixed inset-0 bg-black/25" />
-          </Transition.Child>
 
-          <div className="fixed inset-0 overflow-y-auto">
-            <Flex className="min-h-full items-center justify-center p-4 text-center">
-              <Transition.Child
-                as={Fragment}
-                enter="ease-out duration-300"
-                enterFrom="opacity-0 scale-95"
-                enterTo="opacity-100 scale-100"
-                leave="ease-in duration-200"
-                leaveFrom="opacity-100 scale-100"
-                leaveTo="opacity-0 scale-95"
-              >
-                <Dialog.Panel
-                  className={`${
-                    screenSize && screenSize
-                  } w-full  transform overflow-hidden rounded-2xl bg-surface-color p-6 text-left align-middle shadow-xl transition-all sm:my-8 sm:align-middle sm:w-full sm:p-6'`}
-                >
-                  <Flex className="justify-between items-center mb-6">
-                    <Dialog.Title
-                      as="h2"
-                      className="font-medium leading-6 text-on-primary-color"
-                    >
-                      {title}
-                    </Dialog.Title>
-                    <IconButton
-                      type="button"
-                      onClick={onClose}
-                      label="Close Modal"
-                      icon={<FiX size="1.5rem" />}
-                      className="icon-button p-0 border-none"
-                    />
-                  </Flex>
-                  {children}
-                </Dialog.Panel>
-              </Transition.Child>
-            </Flex>
-          </div>
-        </Dialog>
-      </Transition>
-    </>
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  useHandleBackdropClick(dialogRef, onClose);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={title ? titleId : undefined}
+      // Esc closes the dialog natively, so report it to the parent. Skip it
+      // when the parent already closed it: onClose may be a toggle.
+      onClose={() => {
+        if (isOpen) onClose();
+      }}
+      className={`${screenSize} m-auto w-[calc(100%-2rem)] rounded-2xl bg-surface-color p-0 text-left text-inherit opacity-0 shadow-xl transition-[opacity,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-black/25 open:opacity-100 starting:open:opacity-0`}
+    >
+      {/* Padding lives here, not on <dialog>, so a click on the dialog element itself is always a backdrop click. */}
+      <div className="p-6">
+        <Flex className="justify-between items-center mb-6">
+          <h2
+            id={titleId}
+            className="font-medium leading-6 text-on-primary-color"
+          >
+            {title}
+          </h2>
+          <IconButton
+            type="button"
+            onClick={onClose}
+            label="Close Modal"
+            icon={<FiX size="1.5rem" />}
+            className="icon-button p-0 border-none"
+          />
+        </Flex>
+        {children}
+      </div>
+    </dialog>
   );
 };
 
