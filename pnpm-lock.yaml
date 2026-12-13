@@ -254,9 +254,6 @@ importers:
       nx:
         specifier: 23.3.0
         version: 23.3.0(@swc/core@1.16.0(@swc/helpers@0.5.23))
-      plugin:
-        specifier: link:@nx/eslint/plugin
-        version: link:@nx/eslint/plugin
       postcss:
         specifier: '>=8.5.31'
         version: 8.5.31
