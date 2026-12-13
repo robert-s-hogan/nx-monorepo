@@ -8,16 +8,28 @@ export const useHandleBackdropClick = (
   onBackdropClick: () => void
 ) => {
   useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    // Pressing inside (e.g. selecting text) and releasing on the backdrop
+    // also fires a click targeting the backdrop, so the press must start there too.
+    let pressStartedOnBackdrop = false;
+    const handleMouseDown = (event: MouseEvent) => {
+      pressStartedOnBackdrop = event.target === element;
+    };
     const handleBackdropClick = (event: MouseEvent) => {
-      if (event.target === ref.current) {
+      if (pressStartedOnBackdrop && event.target === element) {
         onBackdropClick();
       }
+      pressStartedOnBackdrop = false;
     };
 
-    ref.current?.addEventListener('click', handleBackdropClick);
+    element.addEventListener('mousedown', handleMouseDown);
+    element.addEventListener('click', handleBackdropClick);
 
     return () => {
-      ref.current?.removeEventListener('click', handleBackdropClick);
+      element.removeEventListener('mousedown', handleMouseDown);
+      element.removeEventListener('click', handleBackdropClick);
     };
   }, [ref, onBackdropClick]);
 };

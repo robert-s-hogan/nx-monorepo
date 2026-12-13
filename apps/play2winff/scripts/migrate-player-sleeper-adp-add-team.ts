@@ -1,11 +1,7 @@
 // Run once to add the `team` column to an existing player_sleeper_adp
 // table: pnpm migrate:play2winff:sleeper-adp-add-team
 // Requires TURSO_DATABASE_URL / TURSO_AUTH_TOKEN in the environment (e.g. via .env.local).
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import { createClient } from '@libsql/client';
-
-config({ path: resolve(__dirname, '../../../.env.local') });
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;

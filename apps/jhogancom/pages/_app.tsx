@@ -1,21 +1,28 @@
-import { useEffect } from 'react';
+import Script from 'next/script';
 import { ThemeProvider } from '@with-nx/theme';
 import { themes } from '../styles/themes';
 import { GoogleTagManager } from '@with-nx/analytics';
-import { hotjar } from 'react-hotjar';
 import '../styles/styles.css';
 
 import type { AppProps, NextWebVitalsMetric } from 'next/app';
 
 function CustomApp({ Component, pageProps }: AppProps) {
-  useEffect(() => {
-    hotjar.initialize(3336768, 6);
-  }, []);
-
   return (
     <ThemeProvider themes={themes} initialThemeName="light">
       <Component {...pageProps} />
       <GoogleTagManager />
+      <Script id="hotjar" strategy="afterInteractive">
+        {`
+          (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:3336768,hjsv:6};
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+          })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+        `}
+      </Script>
     </ThemeProvider>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Howl } from 'howler';
 
 type ThemeColors = {
   'primary-color': string;
@@ -70,16 +69,27 @@ export const ThemeProvider = ({
   const [isToggleLocked, setIsToggleLocked] = useState(false);
 
   const playSound = (soundPath: string) => {
-    const sound = new Howl({
-      src: [soundPath],
-      onend: () => {
-        setIsToggleLocked(false);
+    const unlock = () => setIsToggleLocked(false);
+    const sound = new Audio(soundPath);
+    sound.addEventListener('ended', unlock, { once: true });
+    sound.addEventListener(
+      'error',
+      () => {
+        console.error('@with-nx/theme: failed to load sound', soundPath);
+        unlock();
       },
-      onloaderror: (err) => {
-        console.error('Howler Error:', err);
-      },
+      { once: true }
+    );
+    // play() rejects when the browser blocks autoplay; don't leave the toggle locked.
+    sound.play().catch((err: unknown) => {
+      // A failed load also rejects play(); the 'error' listener already logged it.
+      const isLoadFailure =
+        err instanceof DOMException && err.name === 'NotSupportedError';
+      if (!isLoadFailure) {
+        console.warn('@with-nx/theme: sound did not play', err);
+      }
+      unlock();
     });
-    sound.play();
   };
 
   const toggleTheme = () => {

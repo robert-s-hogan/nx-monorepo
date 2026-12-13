@@ -12,7 +12,6 @@
 // grammatically safe because every detail pool was purpose-written to
 // slot into its own prefix, so two maps that roll the same theme still get
 // different clue text instead of the exact same sentences verbatim.
-import { v4 as uuidv4 } from 'uuid';
 import type { MapStory } from '../../types';
 import { pickRandom } from './pickRandom';
 
@@ -314,6 +313,6 @@ export function generateMapStory(): MapStory {
   return {
     title: theme.title,
     hook: theme.hook,
-    clues: theme.clueTemplates.map((t) => ({ id: uuidv4(), text: buildClueText(t), used: false })),
+    clues: theme.clueTemplates.map((t) => ({ id: crypto.randomUUID(), text: buildClueText(t), used: false })),
   };
 }
