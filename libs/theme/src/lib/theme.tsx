@@ -82,7 +82,12 @@ export const ThemeProvider = ({
     );
     // play() rejects when the browser blocks autoplay; don't leave the toggle locked.
     sound.play().catch((err: unknown) => {
-      console.warn('@with-nx/theme: sound did not play', err);
+      // A failed load also rejects play(); the 'error' listener already logged it.
+      const isLoadFailure =
+        err instanceof DOMException && err.name === 'NotSupportedError';
+      if (!isLoadFailure) {
+        console.warn('@with-nx/theme: sound did not play', err);
+      }
       unlock();
     });
   };

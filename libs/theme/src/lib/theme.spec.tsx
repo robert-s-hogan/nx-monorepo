@@ -109,6 +109,24 @@ describe('ThemeProvider toggle sound', () => {
     );
   });
 
+  it('logs a failed load once, not again when play() rejects for it', async () => {
+    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    play.mockImplementation(function (this: HTMLMediaElement) {
+      played.push(this);
+      return Promise.reject(new DOMException('no source', 'NotSupportedError'));
+    });
+
+    await toggleAndPlay();
+    act(() => {
+      played[0].dispatchEvent(new Event('error'));
+    });
+
+    expect(screen.getByRole('button').textContent).toBe('unlocked');
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it('unlocks and warns when the browser blocks playback', async () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const blocked = new DOMException('blocked', 'NotAllowedError');
