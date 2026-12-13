@@ -2,8 +2,6 @@
 // Groups are @with-nx/auth roles, filled per Vercel project:
 //   family  → AUTH_FAMILY_EMAILS
 //   limited → AUTH_LIMITED_EMAILS
-// The list lives in private-folders.json so scripts/generate-sitemap.mjs can
-// leave the same folders out of the sitemap.
 import type { Role } from '@with-nx/auth';
 
 import privateFolders from './private-folders.json';
