@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(pnpm add:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(yarn add:*)",
+      "Bash(pnpm migrate:*)",
+      "Bash(pnpm run migrate:*)",
+      "Bash(git push:*)",
+      "Bash(vercel:*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ],
+    "ask": [
+      "Edit(./package.json)",
+      "Bash(npx:*)",
+      "Bash(rm:*)"
+    ]
+  }
+}
