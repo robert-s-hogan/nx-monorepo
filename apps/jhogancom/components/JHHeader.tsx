@@ -82,6 +82,8 @@ const JHHeader = () => {
     //   body: JSON.stringify(data),
     // });
 
+    // The modal stays mounted while closed, so clear the sent message.
+    event.target.reset();
     toggle(); // Close the modal after submission
   };
 
@@ -104,45 +106,43 @@ const JHHeader = () => {
           </Flex>
         </nav>
       </div>
-      {isShowing && (
-        <JHModal isOpen={isShowing} onClose={toggle} title="Contact Me">
-          <form onSubmit={handleSubmit}>
-            <div className="mb-4">
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-              />
-            </div>
-            <div className="mb-4">
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={4}
-                required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-              />
-            </div>
-            <Button type="submit" variant="primary">
-              Send Message
-            </Button>
-          </form>
-        </JHModal>
-      )}
+      <JHModal isOpen={isShowing} onClose={toggle} title="Contact Me">
+        <form onSubmit={handleSubmit}>
+          <div className="mb-4">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div className="mb-4">
+            <label
+              htmlFor="message"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={4}
+              required
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <Button type="submit" variant="primary">
+            Send Message
+          </Button>
+        </form>
+      </JHModal>
     </header>
   );
 };
