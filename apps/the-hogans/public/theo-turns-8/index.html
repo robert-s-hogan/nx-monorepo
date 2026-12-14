@@ -3,23 +3,25 @@
 <head>
 <!-- Theo's 8th birthday invite, served at the-hogans.com/theo-turns-8 (rewrite in next.config.js).
      Copied from the claude.ai artifact "Theo Turns 8" (DWsDSWjENSZzmWhLnKUgPd), minus the STEM kits gift idea,
-     plus the robots noindex meta (keeps it out of search and the sitemap).
+     plus the robots noindex meta (keeps it out of search).
+     After the party the personal details came out: phone numbers, RSVP names, the party's
+     place, date and time (details section, countdown, calendar file, footer), leagues, grade and sizes.
      To update: replace this file with the artifact's latest HTML and re-apply the changes above. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Theo Turns 8</title>
-<meta name="description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza at Scandia. Come celebrate Theo turning 8!">
+<meta name="description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza. Come celebrate Theo turning 8!">
 <meta name="keywords" content="Hogan, family, fun">
 <meta property="og:title" content="Theo Turns 8">
-<meta property="og:description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza at Scandia. Come celebrate Theo turning 8!">
+<meta property="og:description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza. Come celebrate Theo turning 8!">
 <meta property="og:image" content="https://www.the-hogans.com/the-hogans-hero.webp">
 <meta property="og:site_name" content="The Hogans">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.the-hogans.com/theo-turns-8">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Theo Turns 8">
-<meta name="twitter:description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza at Scandia. Come celebrate Theo turning 8!">
+<meta name="twitter:description" content="A Viking dino quest! Mini golf, go-karts, arcade, and pizza. Come celebrate Theo turning 8!">
 <meta name="twitter:image" content="https://www.the-hogans.com/the-hogans-hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,14 +213,7 @@
   <div class="wrap">
     <span class="eyebrow">You're invited · Level 8 unlocked</span>
     <h1>Theo's <span class="gold">Viking</span> <span class="green">Dino</span> Quest</h1>
-    <p class="lede">Mini golf, go-karts, arcade, and pizza at Scandia. Grab your horned helmet and come stomp in to celebrate Theo turning 8!</p>
-
-    <div class="countdown" role="timer" aria-live="polite">
-      <div class="cd"><b id="cd-d">--</b><span>Days</span></div>
-      <div class="cd"><b id="cd-h">--</b><span>Hours</span></div>
-      <div class="cd"><b id="cd-m">--</b><span>Mins</span></div>
-    </div>
-    <p class="cd-note" id="cd-note">until the party starts</p>
+    <p class="lede">Mini golf, go-karts, arcade, and pizza. Grab your horned helmet and come stomp in to celebrate Theo turning 8!</p>
   </div>
 
   <div class="scene">
@@ -282,84 +277,6 @@
 </header>
 
 <main>
-  <!-- DETAILS -->
-  <section>
-    <div class="wrap">
-      <div class="kicker"><svg aria-hidden="true"><use href="#print"/></svg>The Saga Begins<svg aria-hidden="true"><use href="#print"/></svg></div>
-      <h2 class="sec-title">The Party Details</h2>
-
-      <div class="details">
-        <div class="d-card">
-          <div class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div>
-          <div>
-            <div class="d-label">When</div>
-            <div class="d-main">Friday, December 4</div>
-            <div class="d-sub">4:00 to 6:00 PM</div>
-            <div class="btn-row">
-              <a class="btn primary" id="ical-btn" href="#" download="theo-turns-8.ics">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>
-                Apple / iCal
-              </a>
-              <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Theo%27s%208th%20Birthday%20Party&dates=20261205T000000Z%2F20261205T020000Z&location=Scandia%20Family%20Fun%20Center%2C%205301%20Redwood%20Dr%2C%20Rohnert%20Park%2C%20CA%2094928&details=Theo%20turns%208%21%20Pizza%20will%20be%20served.%20If%20it%27s%20dry%3A%20mini%20golf%20and%20go-karts.%20If%20it%20rains%3A%20the%20arcade.%20RSVP%3A%20Jessica%20%28707%29%20480-0650%20or%20Robert%20%28707%29%20758-0776">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="17.5" r="1" fill="currentColor"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/></svg>
-                Google Calendar
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-card">
-          <div class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-          <div>
-            <div class="d-label">Where</div>
-            <div class="d-main">Scandia Family Fun Center</div>
-            <div class="d-sub">5301 Redwood Drive, Rohnert Park, CA 94928</div>
-            <div class="btn-row">
-              <a class="btn primary" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Scandia%20Family%20Fun%20Center&address=5301%20Redwood%20Dr%2C%20Rohnert%20Park%2C%20CA%2094928">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
-                Apple Maps
-              </a>
-              <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Scandia%20Family%20Fun%20Center%205301%20Redwood%20Dr%20Rohnert%20Park%20CA">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                Google Maps
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-card">
-          <div class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5L12 21z"/><path d="M3 7.5c3 1.4 6 2 9 2s6-.6 9-2"/><circle cx="10" cy="12" r="1" fill="currentColor"/><circle cx="14" cy="15" r="1" fill="currentColor"/></svg></div>
-          <div>
-            <div class="d-label">Feast</div>
-            <div class="d-main">Pizza for every Viking</div>
-            <div class="d-sub">Plus birthday treats. Come hungry as a T. rex!</div>
-          </div>
-        </div>
-
-        <div class="d-card">
-          <div class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></div>
-          <div>
-            <div class="d-label">RSVP</div>
-            <div class="contact">
-              <div><div class="d-main">Jessica (Mom)</div><div class="d-sub">(707) 480-0650</div></div>
-              <div class="icon-btns">
-                <a class="ibtn primary" href="sms:+17074800650" aria-label="Text Jessica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a>
-                <a class="ibtn" href="mailto:hey@the-hogans.com?subject=RSVP%20for%20Theo%27s%20party" aria-label="Email Jessica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
-              </div>
-            </div>
-            <div class="contact">
-              <div><div class="d-main">Robert (Dad)</div><div class="d-sub">(707) 758-0776</div></div>
-              <div class="icon-btns">
-                <a class="ibtn primary" href="sms:+17077580776" aria-label="Text Robert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a>
-                <a class="ibtn" href="mailto:hey@the-hogans.com?subject=RSVP%20for%20Theo%27s%20party" aria-label="Email Robert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- GAME PLAN -->
   <section style="padding-top:8px">
     <div class="wrap">
@@ -372,8 +289,8 @@
           <span class="tag">☀️ If it's dry</span>
           <h3>Golf &amp; Racing Raid</h3>
           <ul>
-            <li><b>Mini golf</b><span>Putt your way through Scandia's award-winning courses</span></li>
-            <li><b>Go-karts</b><span>Race laps on the Lil' Indy Raceway</span></li>
+            <li><b>Mini golf</b><span>Putt your way through award-winning courses</span></li>
+            <li><b>Go-karts</b><span>Race laps on the raceway</span></li>
           </ul>
           <svg class="print" aria-hidden="true" style="color:#fff"><use href="#print"/></svg>
         </div>
@@ -388,7 +305,6 @@
         </div>
       </div>
       <div class="pizza"><b>🍕 Pizza will be served</b>Rain or shine, every Viking (and every dino) eats.</div>
-      <p class="note">★ Bring a jacket. It's December, and the sun sets before 5.</p>
     </div>
   </section>
 
@@ -397,7 +313,7 @@
     <div class="wrap">
       <div class="kicker"><svg aria-hidden="true"><use href="#print"/></svg>Theo's treasure hoard<svg aria-hidden="true"><use href="#print"/></svg></div>
       <h2 class="sec-title">What Theo's Into</h2>
-      <p class="sec-sub">Your company is the best gift! If you'd like to bring something, here's what Theo loves right now. Tap a card to see more ideas. His shirts and pants are boys' size S.</p>
+      <p class="sec-sub">Your company is the best gift! If you'd like to bring something, here's what Theo loves right now. Tap a card to see more ideas.</p>
 
       <div class="gifts">
         <details class="gift">
@@ -422,7 +338,6 @@
           </summary>
           <ul class="g-list">
             <li>A cool bookmark to keep his place</li>
-            <li class="g-hint">Not sure which ones he has? Text Mom or Dad.</li>
           </ul>
         </details>
 
@@ -430,13 +345,13 @@
           <summary>
             <span class="g-ico" aria-hidden="true">⚽</span>
             <span class="g-title">Soccer Star</span>
-            <span class="g-why">Sports City U10 soccer</span>
-            <span class="g-top">U10 soccer ball (size 4) <span class="g-more"><span class="open-txt">+ More ideas</span><span class="close-txt">− Less</span></span></span>
+            <span class="g-why">He plays soccer</span>
+            <span class="g-top">Soccer ball <span class="g-more"><span class="open-txt">+ More ideas</span><span class="close-txt">− Less</span></span></span>
           </summary>
           <ul class="g-list">
-            <li>U.S. soccer jerseys (youth M)</li>
-            <li>Ronaldo jerseys (youth M)</li>
-            <li>Fun soccer socks (boys' size 1)</li>
+            <li>U.S. soccer jerseys</li>
+            <li>Ronaldo jerseys</li>
+            <li>Fun soccer socks</li>
           </ul>
         </details>
 
@@ -444,11 +359,11 @@
           <summary>
             <span class="g-ico" aria-hidden="true">🏈</span>
             <span class="g-title">Flag Football</span>
-            <span class="g-why">Next Level, 3rd grade</span>
+            <span class="g-why">He plays flag football</span>
             <span class="g-top">Flag football sets <span class="g-more"><span class="open-txt">+ More ideas</span><span class="close-txt">− Less</span></span></span>
           </summary>
           <ul class="g-list">
-            <li>Peewee football (size 6)</li>
+            <li>Peewee football</li>
             <li>Eye black</li>
           </ul>
         </details>
@@ -457,8 +372,8 @@
           <summary>
             <span class="g-ico" aria-hidden="true">🏀</span>
             <span class="g-title">Hoops</span>
-            <span class="g-why">Next Level, 3rd grade</span>
-            <span class="g-top">Size 6 basketball <span class="g-more"><span class="open-txt">+ More ideas</span><span class="close-txt">− Less</span></span></span>
+            <span class="g-why">He plays basketball</span>
+            <span class="g-top">Basketball <span class="g-more"><span class="open-txt">+ More ideas</span><span class="close-txt">− Less</span></span></span>
           </summary>
           <ul class="g-list">
             <li>Shooting sleeve</li>
@@ -491,45 +406,12 @@
   <div class="wrap">
     <div class="stars-line">★ SEE YOU AT THE QUEST ★</div>
     <div class="big">Skål &amp; ROAR, Theo!</div>
-    <small>Friday, December 4 · 4:00 PM · Scandia Family Fun Center, Rohnert Park</small>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-  // Countdown
-  (function(){
-    var target = new Date("2026-12-04T16:00:00-08:00").getTime();
-    var d=document.getElementById("cd-d"),h=document.getElementById("cd-h"),m=document.getElementById("cd-m"),note=document.getElementById("cd-note");
-    function tick(){
-      var diff = target - Date.now();
-      if (diff <= 0){ d.textContent=h.textContent=m.textContent="0"; note.textContent = diff > -7200000 ? "The quest is on!" : "Thanks for questing with us!"; return; }
-      d.textContent = Math.floor(diff/864e5);
-      h.textContent = Math.floor(diff%864e5/36e5);
-      m.textContent = Math.floor(diff%36e5/6e4);
-    }
-    tick(); setInterval(tick, 30000);
-  })();
-
-  // Apple / iCal (.ics) download
-  (function(){
-    var ics = [
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//The Hogans//Theo Turns 8//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      "UID:theo-turns-8-2026@the-hogans.com",
-      "DTSTAMP:20261101T200000Z",
-      "DTSTART:20261205T000000Z",
-      "DTEND:20261205T020000Z",
-      "SUMMARY:Theo's 8th Birthday Party",
-      "LOCATION:Scandia Family Fun Center\\, 5301 Redwood Dr\\, Rohnert Park\\, CA 94928",
-      "DESCRIPTION:Theo turns 8! Pizza will be served. If it's dry: mini golf and go-karts. If it rains: the arcade. RSVP: Jessica (707) 480-0650 or Robert (707) 758-0776",
-      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Theo's party is tomorrow!","END:VALARM",
-      "END:VEVENT","END:VCALENDAR"
-    ].join("\r\n");
-    document.getElementById("ical-btn").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-  })();
-
   // Copy buttons
   (function(){
     var toast=document.getElementById("toast"),t;
