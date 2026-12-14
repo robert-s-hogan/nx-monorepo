@@ -1,6 +1,6 @@
 import { Button, Grid, Heading, Section, Text } from '@with-nx/react-ui';
 import Link from 'next/link';
-import { FiBarChart, FiClock, FiTag } from 'react-icons/fi';
+import { FiBarChart, FiClock, FiTag } from '@with-nx/icons';
 
 import PlayToWinFFLayout from '../components/P2WFFLayout';
 

@@ -8,7 +8,7 @@ import {
   FiInstagram,
   FiLinkedin,
   FiGithub,
-} from 'react-icons/fi';
+} from '@with-nx/icons';
 
 const JHSocialMediaIcons = () => {
   return (

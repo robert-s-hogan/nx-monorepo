@@ -26,7 +26,7 @@ import {
   FiAward,
   FiHelpCircle,
   FiSlash,
-} from 'react-icons/fi';
+} from '@with-nx/icons';
 // Deliberate exceptions to the all-Feather palette — Feather has nothing
 // for "swing player", "gross/sick", "superhero", or "bust", so these pull
 // from Game Icons instead. Visibly a different, more detailed style than
@@ -35,8 +35,8 @@ import {
 // clock/gauge at a glance — GiTreeSwing reads immediately as an actual
 // swing. GiStoneBust is a literal pun on "bust" the same way GiCape is for
 // "hero".)
-import { GiTreeSwing, GiVomiting, GiCape, GiStoneBust } from 'react-icons/gi';
-import type { IconType } from 'react-icons';
+import { GiTreeSwing, GiVomiting, GiCape, GiStoneBust } from '@with-nx/icons';
+import type { IconType } from '@with-nx/icons';
 
 export const TAG_ICONS: Record<string, IconType> = {
   star: FiStar,

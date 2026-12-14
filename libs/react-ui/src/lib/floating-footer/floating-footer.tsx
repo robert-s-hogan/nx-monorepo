@@ -2,8 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { JSX } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { IconApps, IconX } from '@tabler/icons-react';
 import {
   GiAmericanFootballHelmet,
   GiScrollUnfurled,
@@ -11,7 +9,9 @@ import {
   GiShoppingCart,
   GiCookingPot,
   GiDeathStar,
-} from 'react-icons/gi';
+  IconApps,
+  IconX,
+} from '@with-nx/icons';
 import { SIBLING_APPS, SiblingApp } from '@with-nx/constants';
 
 import styles from './floating-footer.module.css';
@@ -63,47 +63,42 @@ export const FloatingFooter = ({
 
   return (
     <footer ref={rootRef} className={`${styles.dock} ${className || ''}`}>
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id={panelId}
-            aria-label="Family apps"
-            className={styles.panel}
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.15 }}
-          >
-            {VISIBLE_APPS.map((app) => {
-              const Icon = ICONS[app.icon];
-              // Icon-only, so the app name rides along as the accessible
-              // label and hover tooltip.
-              return app.id === currentApp ? (
-                <span
-                  key={app.id}
-                  role="img"
-                  aria-current="page"
-                  aria-label={`${app.name} (you are here)`}
-                  title={`${app.name} (you are here)`}
-                  className={`${styles.item} ${styles.active}`}
-                >
-                  <Icon size={22} />
-                </span>
-              ) : (
-                <a
-                  key={app.id}
-                  href={app.url}
-                  aria-label={app.name}
-                  title={app.name}
-                  className={styles.item}
-                >
-                  <Icon size={22} />
-                </a>
-              );
-            })}
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      {/* Always rendered so aria-controls has a target; `hidden` plus the CSS
+          transition in floating-footer.module.css handle showing it. */}
+      <nav
+        id={panelId}
+        aria-label="Family apps"
+        className={styles.panel}
+        hidden={!open}
+      >
+        {VISIBLE_APPS.map((app) => {
+          const Icon = ICONS[app.icon];
+          // Icon-only, so the app name rides along as the accessible
+          // label and hover tooltip.
+          return app.id === currentApp ? (
+            <span
+              key={app.id}
+              role="img"
+              aria-current="page"
+              aria-label={`${app.name} (you are here)`}
+              title={`${app.name} (you are here)`}
+              className={`${styles.item} ${styles.active}`}
+            >
+              <Icon size={22} />
+            </span>
+          ) : (
+            <a
+              key={app.id}
+              href={app.url}
+              aria-label={app.name}
+              title={app.name}
+              className={styles.item}
+            >
+              <Icon size={22} />
+            </a>
+          );
+        })}
+      </nav>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

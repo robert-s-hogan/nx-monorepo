@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useTheme, ThemeType } from '@with-nx/theme';
 import { useAuth } from '@with-nx/auth';
-import { FiMoon, FiSun } from 'react-icons/fi';
+import { FiMoon, FiSun } from '@with-nx/icons';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 

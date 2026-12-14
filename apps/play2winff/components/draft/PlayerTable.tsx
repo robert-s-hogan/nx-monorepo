@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FiArrowUp, FiArrowDown, FiMinus } from 'react-icons/fi';
+import { FiArrowUp, FiArrowDown, FiMinus } from '@with-nx/icons';
 
 import type { DraftPlayer } from '../../lib/server/draft';
 import { DisplayItem } from '../../hooks/useDraftSession';

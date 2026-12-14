@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { Flex, Grid, Heading, Text, Skeleton } from '@with-nx/react-ui';
-import { FiGithub } from 'react-icons/fi';
+import { FiGithub } from '@with-nx/icons';
 
 import { projectStaticData } from '../data/projects';
 import { useRouter } from 'next/router';

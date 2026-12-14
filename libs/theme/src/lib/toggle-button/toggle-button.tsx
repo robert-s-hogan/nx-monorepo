@@ -2,7 +2,7 @@
 import React from 'react';
 import { Button } from '@with-nx/react-ui';
 import { useTheme, ThemeType } from '../theme';
-import { FiMoon, FiSun } from 'react-icons/fi';
+import { FiMoon, FiSun } from '@with-nx/icons';
 
 type ToggleIconProps = {
   className: string;

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button, Flex, IconButton } from '@with-nx/react-ui';
 import { useTheme, ThemeType } from '@with-nx/theme';
-import { FiSun, FiMoon } from 'react-icons/fi';
+import { FiSun, FiMoon } from '@with-nx/icons';
 import { CustomJHLogo } from '@with-nx/icons';
 import { useState, useEffect } from 'react';
 import { useModal } from '@with-nx/react-hooks';
