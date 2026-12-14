@@ -25,45 +25,6 @@
         "jestConfig": "libs/react-hooks/jest.config.ts",
         "passWithNoTests": true
       }
-    },
-    "storybook": {
-      "executor": "@nx/storybook:storybook",
-      "options": {
-        "port": 4400,
-        "configDir": "libs/react-hooks/.storybook"
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
-      }
-    },
-    "build-storybook": {
-      "executor": "@nx/storybook:build",
-      "outputs": [
-        "{options.outputDir}"
-      ],
-      "options": {
-        "outputDir": "dist/storybook/react-hooks",
-        "configDir": "libs/react-hooks/.storybook"
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
-      }
-    },
-    "static-storybook": {
-      "executor": "@nx/web:file-server",
-      "options": {
-        "buildTarget": "react-hooks:build-storybook",
-        "staticFilePath": "dist/storybook/react-hooks"
-      },
-      "configurations": {
-        "ci": {
-          "buildTarget": "react-hooks:build-storybook:ci"
-        }
-      }
     }
   }
 }
