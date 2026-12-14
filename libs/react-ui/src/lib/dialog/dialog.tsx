@@ -2,7 +2,7 @@
 
 import React, { FC, ReactNode, useEffect } from 'react';
 import { Button } from '../button/button';
-import { FiX } from 'react-icons/fi';
+import { FiX } from '@with-nx/icons';
 
 interface DialogProps {
   title: string;

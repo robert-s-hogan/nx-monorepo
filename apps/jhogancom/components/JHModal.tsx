@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { FiX } from 'react-icons/fi';
+import { FiX } from '@with-nx/icons';
 
 import { Flex, IconButton } from '@with-nx/react-ui';
 import { useHandleBackdropClick } from '@with-nx/react-hooks';

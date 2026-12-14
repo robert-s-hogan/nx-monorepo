@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX } from '@with-nx/icons';
 import { Button } from '../button/button';
 import hamburgerIconStyles from './hamburger-icon.module.css';
 

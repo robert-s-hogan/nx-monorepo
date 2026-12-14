@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { FiPlus } from 'react-icons/fi';
+import { FiPlus } from '@with-nx/icons';
 
 import type { DraftPlayer } from '../../lib/server/draft';
 import type { CustomTag } from '../../lib/tags';
 import { useCustomTags, createTag } from '../../hooks/useCustomTags';
 import { TAG_ICONS, TAG_ICON_KEYS } from '../../lib/tagIcons';
-import { FiHelpCircle } from 'react-icons/fi';
+import { FiHelpCircle } from '@with-nx/icons';
 
 export interface PlayerTagPickerProps {
   player: DraftPlayer;
