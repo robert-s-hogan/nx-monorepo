@@ -29,7 +29,7 @@ module.exports = [
   {
     settings: {
       tailwindcss: {
-        cssConfigPath: path.join(__dirname, '.storybook/tailwind-imports.css'),
+        cssConfigPath: path.join(__dirname, 'tailwind-imports.css'),
       },
     },
   },

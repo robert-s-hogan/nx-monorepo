@@ -23,7 +23,7 @@ module.exports = [
       tailwindcss: {
         cssConfigPath: path.join(
           __dirname,
-          '../react-ui/.storybook/tailwind-imports.css'
+          '../react-ui/tailwind-imports.css'
         ),
       },
     },
