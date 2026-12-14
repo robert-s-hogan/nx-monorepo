@@ -1,6 +1,7 @@
 // useModal.test.tsx
 
 import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import { useModal } from './use-modal';
 import { useState } from 'react';
 

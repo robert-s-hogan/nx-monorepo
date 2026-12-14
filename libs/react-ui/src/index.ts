@@ -28,7 +28,6 @@ export { List } from './lib/list/list';
 export { ListItem } from './lib/list-item/list-item';
 export { Loading } from './lib/loading/loading';
 export { Modal } from './lib/modal/modal';
-export { MultiStepForm } from './lib/multi-step-form/multi-step-form';
 export { Navbar } from './lib/navbar/navbar';
 export { PageIndicator } from './lib/page-indicator/page-indicator';
 export { PageLayout } from './lib/page-layout/page-layout';
