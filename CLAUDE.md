@@ -57,3 +57,4 @@ For small, well-typed React/TypeScript, use TanStack Query as the reference: htt
 (Add one line here each time Claude gets something wrong, so it doesn't happen again.)
 
 - Run `nvm use 22` before nx. If lint fails with `ERR_REQUIRE_ESM`, the Nx daemon is stale: `nx daemon --stop && nx reset`.
+- `pnpm audit` shows four moderate dev-only advisories that are known and accepted. Read `SECURITY.md` before trying to fix them again.
