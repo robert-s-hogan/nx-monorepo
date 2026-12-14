@@ -44,7 +44,9 @@ Everything under `/dom` needs a login (folders are listed in
   / `NEXT_PUBLIC_AUTH_LIMITED_EMAILS` renamed to `AUTH_FAMILY_EMAILS` /
   `AUTH_LIMITED_EMAILS` on all five sign-in apps' Vercel projects, so the
   email lists are no longer built into browser code. The client gets its role
-  from each app's `/api/auth/me`.
+  from each app's `/api/auth/me`. The old `NEXT_PUBLIC_` copies were deleted
+  from all five Vercel projects on 2026-12-14, and a scan of the live sites'
+  JavaScript found no email addresses.
 - **the-hogans login** (2026-10-26): `NEXT_PUBLIC_AUTH_SUPABASE_URL`,
   `NEXT_PUBLIC_AUTH_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_AUTH_FAMILY_EMAILS` and
   `NEXT_PUBLIC_AUTH_LIMITED_EMAILS` set on `nx-the-hogans` (Production), and
