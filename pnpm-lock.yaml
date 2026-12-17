@@ -118,9 +118,6 @@ importers:
       '@babel/plugin-transform-private-property-in-object':
         specifier: ^7.29.7
         version: 7.29.7(@babel/core@7.29.7)
-      '@babel/preset-react':
-        specifier: ^7.29.7
-        version: 7.29.7(@babel/core@7.29.7)
       '@eslint/eslintrc':
         specifier: ^3.3.6
         version: 3.3.6
@@ -238,9 +235,6 @@ importers:
       prettier:
         specifier: ^3.9.6
         version: 3.9.6
-      react-test-renderer:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3
@@ -4279,11 +4273,6 @@ packages:
     engines: {node: '>=0.10.0'}
     peerDependencies:
       react: ^19.2.0
-
-  react-test-renderer@19.2.8:
-    resolution: {integrity: sha512-GHKPaDRaNYU24PHTLG8Bx8VMY9t+qNfxQbt/Yjp7aMWBkKU6766SR0n6TnYu7P5I1MfEuAMUadqiyDHyI4Yy9Q==}
-    peerDependencies:
-      react: ^19.2.8
 
   react@19.2.8:
     resolution: {integrity: sha512-PWaYA1L/q9u2u7xYQi+Y3L3Yfnie7XyLeaJICV1MGD6LprsBxcAqGjYyr0eY3p+QdsA+x/Irkt4Qif8D63+Sbw==}
@@ -9806,12 +9795,6 @@ snapshots:
   react-reconciler@0.33.0(react@19.2.8):
     dependencies:
       react: 19.2.8
-      scheduler: 0.27.0
-
-  react-test-renderer@19.2.8(react@19.2.8):
-    dependencies:
-      react: 19.2.8
-      react-is: 19.2.8
       scheduler: 0.27.0
 
   react@19.2.8: {}
